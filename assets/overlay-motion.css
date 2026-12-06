@@ -1,0 +1,24 @@
+/* Keep moving layers simple for Chromium/OBS compositing. */
+.spin-box,
+.spin-box-inner,
+.logo-panel > .logo {
+  will-change: transform;
+  /* A flat image needs no nested 3D scene; perspective remains on its parent. */
+  transform-style: flat;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+/* Filtering the moving image can force repeated rasterisation in Chromium. */
+.spin-box img,
+.spin-box-inner img,
+.logo-panel > .logo {
+  filter: none;
+}
+/* A dedicated transform layer lets ticker motion avoid page layout work. */
+.track { will-change: transform; }
+.track .item { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .spin-box, .spin-box-inner, .logo-panel > .logo, .track {
+    will-change: auto;
+  }
+}

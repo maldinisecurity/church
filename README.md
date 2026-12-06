@@ -37,7 +37,11 @@ Expired IGOC registration, 2025 fasting instructions and last year's Christmas t
 
 ## Automatic Facebook and YouTube prompts
 
-Sunday, Christmas, anniversary and Royals frames include a shared side popup. Facebook appears at 05:00 after the source loads, YouTube at 10:00, then they alternate every five minutes. Each stays visible for one minute, with four clear minutes before the next prompt. The card sits on the left, above the ticker, and includes the platform logo and church account name.
+Sunday, Christmas, anniversary and Royals frames include a shared side popup. Facebook appears at 02:00 after the source loads for ten seconds, immediately followed by YouTube for ten seconds. The badge then disappears. This pair repeats every two minutes (04:00, 06:00, etc.). The card sits on the left, above the ticker, and shows only the platform logo and church account name.
 
 Facebook: **KICC Wolverhampton**. YouTube: **@KiccWolverhampton**.
 Edit account text in `assets/social-prompts.js` and styling in `assets/social-prompts.css`. Logos are embedded SVGs and work offline. No additional OBS source is required. Refreshing or reloading the frame restarts its timer; enable OBS “Shutdown source when not visible” if each scene activation should restart it. Leave that setting off to keep the source running between scene changes.
+
+## Browser preview animation
+
+Overlay frames use dedicated transform layers, with lightweight moving logos and tickers. Spin speed stays constant when the pointer crosses the logo. Browsers may suspend or throttle animation in background tabs, minimised windows or energy-saving modes; preview in a visible foreground tab. For streaming, load the HTML directly as an OBS Browser Source and keep that source running between scenes. Refresh the source after updating the shared CSS or JavaScript files.

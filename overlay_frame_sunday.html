@@ -110,7 +110,6 @@
       white-space: nowrap;
       pointer-events: none;
     }
-    .spin-box:hover { animation-duration: 18s; }
     @keyframes spin3d {
       0% { transform: rotateY(0deg); }
       100% { transform: rotateY(360deg); }
@@ -190,8 +189,9 @@
 <link rel="stylesheet" href="assets/broadcast.css">
   <link rel="stylesheet" href="assets/social-prompts.css">
   <script src="assets/social-prompts.js" defer></script>
+<link rel="stylesheet" href="assets/overlay-motion.css">
 </head>
-<body>
+<body class="kicc-motion">
   <div class="frame"></div>
   <div class="corners" aria-hidden="true">
     <div class="corner tl"></div>
