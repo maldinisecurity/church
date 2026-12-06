@@ -34,3 +34,10 @@ For URL options, serve this folder with `python3 -m http.server 4173 --bind 127.
 ## Review notes
 
 Expired IGOC registration, 2025 fasting instructions and last year's Christmas theme were removed from current announcements. Confirm Christmas changes to midweek meetings with church leadership before announcing them. Archived images, videos, audio and the logo PowerPoint remain available as supplied. The separately versioned `bible-overlay/` project remains available through the library.
+
+## Automatic Facebook and YouTube prompts
+
+Sunday, Christmas, anniversary and Royals frames include a shared side popup. Facebook appears at 05:00 after the source loads, YouTube at 10:00, then they alternate every five minutes. Each stays visible for one minute, with four clear minutes before the next prompt. The card sits on the left, above the ticker, and includes the platform logo and church account name.
+
+Facebook: **KICC Wolverhampton**. YouTube: **@KiccWolverhampton**.
+Edit account text in `assets/social-prompts.js` and styling in `assets/social-prompts.css`. Logos are embedded SVGs and work offline. No additional OBS source is required. Refreshing or reloading the frame restarts its timer; enable OBS “Shutdown source when not visible” if each scene activation should restart it. Leave that setting off to keep the source running between scene changes.

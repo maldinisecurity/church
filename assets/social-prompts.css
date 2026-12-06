@@ -1,0 +1,31 @@
+/* One shared card for every OBS frame. Scoped to avoid theme collisions. */
+.kicc-social-prompt {
+  position: fixed;
+  z-index: 50;
+  left: clamp(30px, 2.5vw, 48px);
+  top: 38%;
+  width: clamp(280px, 24vw, 460px);
+  padding: clamp(20px, 1.7vw, 32px);
+  border: 1px solid rgba(255,255,255,.23);
+  border-left: 5px solid var(--social-accent, #1877f2);
+  border-radius: 12px;
+  background: linear-gradient(125deg, rgba(8,19,27,.98), rgba(17,35,44,.97));
+  box-shadow: 0 16px 45px rgba(0,0,0,.32);
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(-100% - 60px));
+  transition: transform 650ms cubic-bezier(.22,1,.36,1), opacity 450ms ease, visibility 650ms;
+}
+.kicc-social-prompt.is-visible { opacity: 1; visibility: visible; transform: translateX(0); }
+.kicc-social-prompt .social-heading { display: flex; align-items: center; gap: 15px; margin: 0 0 20px; }
+.kicc-social-prompt .social-icon { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; }
+.kicc-social-prompt svg { display: block; width: 100%; height: 100%; }
+.kicc-social-prompt .social-platform { font-size: clamp(24px, 1.9vw, 36px); font-weight: 700; letter-spacing: -.02em; }
+.kicc-social-prompt .social-action { margin: 0 0 12px; font: 600 clamp(22px, 1.65vw, 32px)/1.25 'Segoe UI', Arial, sans-serif; color: #fff; }
+.kicc-social-prompt .social-account { margin: 0; font: 500 clamp(18px, 1.3vw, 25px)/1.5 'Segoe UI', Arial, sans-serif; color: #e7c887; overflow-wrap: anywhere; }
+.kicc-social-prompt .social-note { margin: 10px 0 0; font: 400 clamp(15px, 1vw, 19px)/1.5 'Segoe UI', Arial, sans-serif; color: #ced8dd; }
+@media (max-width: 800px) { .kicc-social-prompt { width: 280px; left: 28px; top: 30%; padding: 18px; } .kicc-social-prompt .social-icon { width: 42px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .kicc-social-prompt { transition: none; transform: none; } }
