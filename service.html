@@ -300,6 +300,7 @@
       footer { flex-direction: column; align-items: flex-start; }
     }
   </style>
+<link rel="stylesheet" href="assets/broadcast.css">
 </head>
 <body>
   <div class="snow" aria-hidden="true"></div>
@@ -357,15 +358,15 @@
       <section class="card">
         <h3><span class="icon" aria-hidden="true">📖</span>Hope for Today</h3>
         <p id="verse">Enter his gates with thanksgiving... — Psalm 100:4</p>
-        <p style="margin:0;"><strong>Refreshes every few seconds.</strong></p>
+        <p style="margin:0;"><strong>Be encouraged by the Word of God.</strong></p>
       </section>
     </div>
 
     <footer>
       <button class="audio-toggle" id="audioBtn" type="button">
-        <span class="dot"></span><span id="audioLabel">Play atmosphere (muted)</span>
+        <span class="dot"></span><span id="audioLabel">Play background music</span>
       </button>
-      <div>Swap the header image or colors to match any Sunday slide deck.</div>
+      <div>You are welcome here. Worship with us and grow in faith.</div>
     </footer>
   </div>
 
@@ -387,19 +388,18 @@
 
     const setNextSundayDate = () => {
       const now = new Date();
-      const day = now.getDay();
-      let daysToSunday = (7 - day) % 7;
-      const target = new Date(now);
-      target.setHours(11, 0, 0, 0);
-
-      // If it's already Sunday past 11 AM, move to the following week
-      if (day === 0 && now > target) {
-        daysToSunday = 7;
-      }
-
-      target.setDate(now.getDate() + daysToSunday);
-      const formatter = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-      dateEl.textContent = formatter.format(target);
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now).map(p => [p.type, p.value]));
+      const date = new Date(`${parts.year}-${parts.month}-${parts.day}T00:00:00Z`);
+      date.setUTCDate(date.getUTCDate() + (7 - date.getUTCDay()) % 7);
+      const londonTarget = () => {
+        const offset = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',timeZoneName:'shortOffset'}).formatToParts(date).find(p => p.type === 'timeZoneName').value;
+        return new Date(date.getTime() + (offset === 'GMT+1' ? 10 : 11) * 3600000);
+      };
+      let target = londonTarget();
+      if (now >= target) { date.setUTCDate(date.getUTCDate() + 7); target = londonTarget(); }
+      dateEl.textContent = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(target);
       return target;
     };
 
@@ -435,17 +435,17 @@
     setInterval(rotateVerse, 8000);
 
     // Audio toggle (muted by default)
-    audioBtn.addEventListener('click', () => {
+    audioBtn.addEventListener('click', async () => {
       if (chime.paused) {
         chime.loop = true;
         chime.volume = 0.08;
-        chime.play().catch(() => {});
+        try { await chime.play(); } catch { audioLabel.textContent = 'Audio unavailable — try again'; return; }
         audioBtn.classList.add('active');
         audioLabel.textContent = 'Pause atmosphere';
       } else {
         chime.pause();
         audioBtn.classList.remove('active');
-        audioLabel.textContent = 'Play atmosphere (muted)';
+        audioLabel.textContent = 'Play background music';
       }
     });
   </script>

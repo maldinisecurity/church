@@ -1,21 +1,23 @@
-# Christmas Theme Overlay (KICC Wolverhampton)
+# Christmas Carol Service — KICC Wolverhampton
 
-This folder holds an OBS-ready overlay that layers on more Christmas mood without touching your existing service/offering tickers. Drop `index.html` into OBS as a browser source and adjust width/height to taste (e.g., 1100×700).
+Sunday, **13 December 2026**, **11:00 am**. Doors open **10:30 am**.
+Dunstall Hill Community Centre, Wolverhampton, WV6 0NH.
 
-What's inside
-- Pine/cranberry/gold palette with subtle garland + twinkles + slow snow.
-- Header with countdown to next Sunday 11:00 AM.
-- Cards for Celebration, Candlelight moment, and Scripture (rotates locally—no API).
-- Candlelight badge to highlight the moment.
-- Decorative dividers and consistent icons.
-- Optional bells loop (muted by default) using your `emmanuel-god-with-us-142275.mp3` file. If you prefer silence, delete the `<audio>` tag or change the source.
+Open `../index.html` for previews and read `../README.md` for OBS setup.
 
-Quick tweaks
-- Swap header colors: edit `--pine`, `--evergreen`, `--cranberry`, `--gold` in the `:root`.
-- Change times: update the time strings in the cards and the countdown target hour (search `setHours(11, 0, 0, 0);`).
-- Verse list: update the `verses` array in the script.
-- Disable audio toggle: remove the `<audio>` + button markup and related JS.
-- Speed of snow: change the `snowfall` animation duration (default 26s) in CSS.
+- `index.html`: welcome and invitation screen.
+- `countdown_slide.html`: fixed London-time event countdown; holds at zero.
+- `announcements_carousel.html`: manual slides; `?autoplay=1` for 15-second rotation.
+- `overlay_frame.html`: complete transparent screen frame, using the usual Sunday layout: church heading, spinning KICC logo, decorative border, date and times, and scrolling venue, worship, kids church, welcome desk, Facebook and midweek information. Add this one Browser Source above the camera at 1920 × 1080. No separate lower thirds are needed.
+- `host_lower_third.html`: transparent welcome; optional `?name=...&role=...`.
+- `lyrics_lower_third.html`: transparent lyrics; optional `?line1=...&line2=...&ref=...`.
+- `carol_scriptures_lower_third.html`: manual KJV excerpts; Left/Right Arrow or Space.
+- `qr_giving_card.html`: bank transfer card, retaining its original filename; no QR code.
+- `thank_you_screen.html`: Christmas closing screen.
+- `thumbnail.html`: stream title card; capture at 1920 × 1080.
+- `nativity_narration.html`: revised readings for the service team, with print styling.
+- `christmas.css`: shared evergreen, cream and gold visual system.
 
-Files
-- `index.html` – self-contained overlay with all styling and JS. No external assets beyond the Google Fonts.
+Use 1920 × 1080 Browser Sources. All Christmas screen assets are local. No audio starts automatically. The screens announce only the confirmed service arrangements; readers and the detailed programme should be agreed by the service team.
+
+The separate lower-third files are retained as optional resources but removed from the media library’s Christmas workflow. The complete frame keeps the centre clear for the camera.

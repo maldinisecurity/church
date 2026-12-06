@@ -71,6 +71,10 @@ function updateStageMeta() {
   elements.stageTranslation.textContent = translationLabels[activeSlide.translation] || activeSlide.translation;
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
+}
+
 function renderStage() {
   elements.stage.style.setProperty("--stage-font-size", `${state.fontSize}px`);
   const activeSlides = getActiveSlides();
@@ -102,9 +106,9 @@ function renderStage() {
   elements.stage.className = "stage";
   elements.stage.innerHTML = `
     <article class="slide">
-      <span class="stage-translation-chip">${translationLabels[activeSlide.translation] || activeSlide.translation}</span>
-      <h2 class="stage-verse-reference">${activeSlide.reference}</h2>
-      <p class="stage-verse-text">${verseNumber}${activeSlide.text}</p>
+      <span class="stage-translation-chip">${escapeHtml(translationLabels[activeSlide.translation] || activeSlide.translation)}</span>
+      <h2 class="stage-verse-reference">${escapeHtml(activeSlide.reference)}</h2>
+      <p class="stage-verse-text">${escapeHtml(verseNumber + activeSlide.text)}</p>
     </article>
   `;
 
@@ -131,7 +135,9 @@ function buildSlides(payload, translation) {
   }));
 }
 
+let latestSearch = 0;
 async function loadPassage(reference, translation) {
+  const searchId = ++latestSearch;
   setStatus(`Loading ${reference}...`);
 
   try {
@@ -143,6 +149,7 @@ async function loadPassage(reference, translation) {
     }
 
     const payload = await response.json();
+    if (searchId !== latestSearch) return;
 
     if (payload.error) {
       throw new Error(payload.error);
@@ -159,6 +166,7 @@ async function loadPassage(reference, translation) {
     renderStage();
     setStatus(`Loaded ${payload.reference || reference}. Preview it, then press send when ready.`);
   } catch (error) {
+    if (searchId !== latestSearch) return;
     state.slides = [];
     state.previewIndex = 0;
     renderStage();
@@ -197,7 +205,7 @@ function applyLivePayload(payload) {
   }
 
   state.liveSlides = payload.liveSlides;
-  state.liveIndex = typeof payload.liveIndex === "number" ? payload.liveIndex : 0;
+  state.liveIndex = Number.isInteger(payload.liveIndex) ? Math.max(0, Math.min(payload.liveIndex, payload.liveSlides.length - 1)) : 0;
   state.fontSize = typeof payload.fontSize === "number" ? payload.fontSize : state.fontSize;
   state.highContrast = Boolean(payload.highContrast);
   state.showVerseNumbers = Boolean(payload.showVerseNumbers);
