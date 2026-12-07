@@ -29,3 +29,5 @@ Use `countdown_slide.html` at **1920 × 1080** as a dedicated OBS Browser Source
 The timer reads the current clock each second and targets **13 December 2026, 11:00 am Europe/London**. Keep the streaming computer awake and its clock accurate. At zero, the timer holds and displays a welcome; the media team should switch to the live camera when the service begins. The screen does not claim a camera feed is live before then.
 
 Music source and usage notes are in `../assets/audio/README.md`. The background is a local vector illustration and needs no external downloads.
+
+The countdown music plays at 1.15× speed with pitch preservation. Two lightweight star layers drift continuously behind the content; reduced-motion preferences keep them still.

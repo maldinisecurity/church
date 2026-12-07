@@ -39,6 +39,10 @@
   const toggle = document.getElementById('music-toggle');
   const status = document.getElementById('music-status');
   music.volume = 0.16;
+  // A gentle tempo lift while preserving the original pitch.
+  music.defaultPlaybackRate = 1.15;
+  music.playbackRate = 1.15;
+  music.preservesPitch = true;
   function updateAudioUI() {
     const playing = !music.paused && !music.error;
     controls.classList.toggle('playing', playing);
