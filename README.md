@@ -45,3 +45,7 @@ Edit account text in `assets/social-prompts.js` and styling in `assets/social-pr
 ## Browser preview animation
 
 Overlay frames use dedicated transform layers, with lightweight moving logos and tickers. Spin speed stays constant when the pointer crosses the logo. Browsers may suspend or throttle animation in background tabs, minimised windows or energy-saving modes; preview in a visible foreground tab. For streaming, load the HTML directly as an OBS Browser Source and keep that source running between scenes. Refresh the source after updating the shared CSS or JavaScript files.
+
+## Extended Christmas countdown
+
+`christmas theme/countdown_slide.html` now includes a Christmas background, church information, rotating encouragement, the fixed service timer and an original continuously looping instrumental. See `christmas theme/README.md` for autoplay, OBS audio setup and multi-day operation.

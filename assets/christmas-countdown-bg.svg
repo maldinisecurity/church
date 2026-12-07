@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+ <linearGradient id="night" x2="1" y2="1"><stop stop-color="#071c19"/><stop offset=".6" stop-color="#163d32"/><stop offset="1" stop-color="#38211c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffe3a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
+ <g id="pine" fill="#153c30"><path d="M0-330-155-100h72L-200 70h95l-150 210h510L105 70h95L83-100h72Z"/><path d="M-9 220h18v100H-9" fill="#8f6c42"/></g>
+ <g id="star" fill="#f2d9a0"><path d="m0-32 7 23 25 9-25 8-7 24-8-24-24-8 24-9Z"/></g>
+</defs>
+<path fill="url(#night)" d="M0 0h1920v1080H0z"/>
+<ellipse cx="1500" cy="260" rx="540" ry="500" fill="url(#glow)" opacity=".6"/>
+<use href="#pine" transform="translate(1780 680) scale(1.5)"/>
+<use href="#pine" transform="translate(1580 850) scale(.85)" fill-opacity=".65"/>
+<use href="#star" transform="translate(1780 180) scale(1.3)"/>
+<g fill="#e2c388" opacity=".7">
+<circle cx="1750" cy="385" r="6"/><circle cx="1815" cy="470" r="7"/><circle cx="1730" cy="560" r="5"/><circle cx="1850" cy="630" r="7"/><circle cx="1700" cy="730" r="6"/><circle cx="1810" cy="820" r="7"/><circle cx="1650" cy="910" r="5"/>
+</g>
+<g fill="#d8a35a" opacity=".13"><circle cx="100" cy="30" r="95"/><circle cx="760" cy="-20" r="120"/><circle cx="1870" cy="1030" r="140"/><circle cx="1350" cy="60" r="55"/></g>
+<g fill="#f9edcf" opacity=".38"><circle cx="750" cy="130" r="2"/><circle cx="950" cy="70" r="2"/><circle cx="1200" cy="230" r="2"/><circle cx="1450" cy="90" r="2"/><circle cx="1630" cy="340" r="2"/><circle cx="1030" cy="460" r="2"/><circle cx="870" cy="790" r="2"/><circle cx="1400" cy="930" r="2"/><circle cx="1860" cy="70" r="2"/></g>
+<path d="M0 1060Q500 1000 1000 1050T1920 1010v70H0" fill="#e9d4a8" opacity=".06"/>
+</svg>

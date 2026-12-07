@@ -1,7 +1,31 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carol Service Countdown | KICC Wolverhampton</title><link rel="stylesheet" href="christmas.css"></head><body class=""><main><header><img class="logo" src="../kicc.png" alt="KICC"><div class="brand">KICC WOLVERHAMPTON</div></header><p class="eyebrow">Sunday, 13 December 2026 · 11:00 AM</p><h1>Our Christmas<br><span class="gold">Carol Service</span></h1><p id="status">We look forward to worshipping with you.</p><div class="countdown" aria-label="Time until the Christmas Carol Service"><div><strong id="days">00</strong><span>DAYS</span></div><div><strong id="hours">00</strong><span>HOURS</span></div><div><strong id="mins">00</strong><span>MINS</span></div><div><strong id="secs">00</strong><span>SECS</span></div></div><div class="details"><p><span class="gold">Sunday, 13 December 2026</span><br>11:00 AM · Doors open 10:30 AM</p><p>Dunstall Hill Community Centre<br>Wolverhampton · WV6 0NH</p></div></main><script>const target = Date.parse('2026-12-13T11:00:00+00:00');
-function tick(){const seconds=Math.max(0,Math.floor((target-Date.now())/1000));
-const values={days:Math.floor(seconds/86400),hours:Math.floor(seconds%86400/3600),mins:Math.floor(seconds%3600/60),secs:seconds%60};
-for(const [id,value] of Object.entries(values)) document.getElementById(id).textContent=String(value).padStart(2,'0');
-if(seconds===0) document.getElementById('status').textContent='Welcome. Please prepare your hearts for worship.';}
-tick();setInterval(tick,1000);</script></body></html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Christmas Carol Service Livestream Countdown | KICC Wolverhampton</title>
+  <link rel="stylesheet" href="../assets/broadcast.css">
+  <link rel="stylesheet" href="countdown.css">
+  <script src="countdown.js" defer></script>
+</head>
+<body>
+  <main class="holding-screen">
+    <aside class="church-info">
+      <header class="church-brand"><img src="../kicc.png" alt="KICC"><div>KICC<span>WOLVERHAMPTON</span></div></header>
+      <section><h2>Christmas Carol Service</h2><p class="gold">Sunday, 13 December 2026</p><p>11:00 AM <span class="dot">·</span> Doors open 10:30 AM</p><p class="small">Dunstall Hill Community Centre<br>Wolverhampton, WV6 0NH</p></section>
+      <section><h2>Worship with us</h2><div class="info-row"><div><h3>Sunday celebration</h3><p>Every Sunday · 11:00 AM</p></div><div><h3>Midweek service</h3><p>Tuesdays · 7:00–8:00 PM<br>On Zoom</p></div></div><p class="small">Please ask our welcome team about Christmas week arrangements.</p></section>
+      <section><h2>A church for every generation</h2><p>Carols, Scripture, worship and the joy of Christmas.</p><p class="small">Bring your family, friends and neighbours.<br>Everyone is welcome.</p></section>
+      <section class="connect"><h2>Stay connected</h2><p><span class="platform facebook">f</span><span>KICC Wolverhampton</span></p><p><span class="platform youtube">▶</span><span>@KiccWolverhampton</span></p><p class="email">kiccwolverhampton@kicc.org.uk</p></section>
+    </aside>
+    <section class="celebration">
+      <div class="top-line"><span>CHRISTMAS AT KICC</span><span>WOLVERHAMPTON · UK</span></div>
+      <div class="event-heading"><p class="eyebrow">Good news of great joy</p><h1>Christmas<br><em>Carol Service</em></h1><p class="event-date">SUNDAY, 13 DECEMBER <span>·</span> 11:00 AM</p></div>
+      <div class="timer-area"><p id="status">COUNTING DOWN TO OUR CAROL SERVICE</p><div class="countdown" aria-label="Time until Sunday, 13 December 2026 at 11 am London time"><div><strong id="days">00</strong><span>DAYS</span></div><b>:</b><div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="mins">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="secs">00</strong><span>SECONDS</span></div></div><p class="timezone">Service time: 11:00 AM, Europe/London</p></div>
+      <div class="message-card"><p class="eyebrow" id="message-label">You are welcome here</p><p id="message-text">Celebrate the birth of Jesus Christ with our church family.</p></div>
+      <footer><span>Grow Up. Grow Big. Grow Together.</span><span>Streaming on Facebook &amp; YouTube</span></footer>
+    </section>
+  </main>
+  <audio id="background-music" src="../assets/audio/christmas-peace-original.wav" preload="auto" autoplay loop></audio>
+  <div class="audio-controls" id="audio-controls"><button id="music-toggle" type="button">Enable background music</button><label>Volume <input id="music-volume" type="range" min="0" max="0.5" step="0.01" value="0.16"></label><span id="music-status" role="status"></span></div>
+</body>
+</html>
