@@ -9,9 +9,6 @@ Open `../index.html` for previews and read `../README.md` for OBS setup.
 - `countdown_slide.html`: multi-day livestream holding screen with a Christmas background, church information, rotating messages, large fixed London-time countdown and original looping music. Styling and behaviour are in `countdown.css` and `countdown.js`; the timer holds at zero.
 - `announcements_carousel.html`: manual slides; `?autoplay=1` for 15-second rotation.
 - `overlay_frame.html`: complete transparent screen frame, using the usual Sunday layout: church heading, spinning KICC logo, decorative border, date and times, and scrolling venue, worship, kids church, welcome desk, Facebook and midweek information. Add this one Browser Source above the camera at 1920 × 1080. No separate lower thirds are needed.
-- `host_lower_third.html`: transparent welcome; optional `?name=...&role=...`.
-- `lyrics_lower_third.html`: transparent lyrics; optional `?line1=...&line2=...&ref=...`.
-- `carol_scriptures_lower_third.html`: manual KJV excerpts; Left/Right Arrow or Space.
 - `qr_giving_card.html`: bank transfer card, retaining its original filename; no QR code.
 - `thank_you_screen.html`: Christmas closing screen.
 - `thumbnail.html`: stream title card; capture at 1920 × 1080.
@@ -20,7 +17,6 @@ Open `../index.html` for previews and read `../README.md` for OBS setup.
 
 Use 1920 × 1080 Browser Sources. All Christmas screen assets are local. The countdown attempts to autoplay its original instrumental loop; if the browser blocks sound, click “Enable background music” once through OBS Interact or the browser. Other screens remain silent. The screens announce only the confirmed service arrangements; readers and the detailed programme should be agreed by the service team.
 
-The separate lower-third files are retained as optional resources but removed from the media library’s Christmas workflow. The complete frame keeps the centre clear for the camera.
 
 ## Running the countdown for several days
 

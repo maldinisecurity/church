@@ -22,9 +22,6 @@ For URL options, serve this folder with `python3 -m http.server 4173 --bind 127.
 ## Editing and operation
 
 - Christmas announcements advance manually by default. `?autoplay=1` enables a 15-second slideshow.
-- Host lower third: `?name=Speaker%20Name&role=Service%20Host`.
-- Lyrics lower third: `?line1=First%20line&line2=Second%20line&ref=Carol%20title`. The default is the opening of *Joy to the World*.
-- Scripture lower third contains labelled KJV excerpts and advances manually. Confirm the reading order with the service leader.
 - Nativity narration is a six-part reading resource. Assign readers and carols to suit the approved running order; previous reader assignments were removed.
 - Giving information is retained from the supplied files. `qr_giving_card.html` now shows bank transfer details without a remote QR image; the filename remains compatible with existing sources.
 - Christmas screens use local CSS and the existing KICC logo; they require no remote font, image or audio service.
@@ -33,7 +30,7 @@ For URL options, serve this folder with `python3 -m http.server 4173 --bind 127.
 
 ## Review notes
 
-Expired IGOC registration, 2025 fasting instructions and last year's Christmas theme were removed from current announcements. Confirm Christmas changes to midweek meetings with church leadership before announcing them. Archived images, videos, audio and the logo PowerPoint remain available as supplied. The separately versioned `bible-overlay/` project remains available through the library.
+Expired IGOC registration, 2025 fasting instructions and last year's Christmas theme were removed from current announcements. Confirm Christmas changes to midweek meetings with church leadership before announcing them. Legacy standalone images, videos and unused Christmas audio have been removed. The logo PowerPoint is retained. The separately versioned `bible-overlay/` project remains available through the library.
 
 ## Automatic Facebook and YouTube prompts
 
