@@ -1,48 +1,73 @@
-# KICC Wolverhampton — church media library
+# KICC Wolverhampton — media library
 
-Open `index.html` for the operator preview library. Existing OBS source filenames are retained.
+The library groups screens into **Before service**, **During service**, **After service** and **Team resources**. Existing OBS HTML source filenames are retained.
 
-## Christmas Carol Service
+## Start the media system
 
-Sunday, **13 December 2026**, at **11:00 am**, with doors opening at **10:30 am**.
-Dunstall Hill Community Centre, Wolverhampton, WV6 0NH.
+On macOS, double-click `Start KICC Media.command`, or from this folder run:
 
-The coordinated Christmas screens are in `christmas theme/`. The countdown uses the fixed event instant `2026-12-13T11:00:00+00:00` (London time). It stops at zero and displays a welcome message; it does not infer whether the service has actually begun.
+```bash
+python3 scripts/media_server.py
+```
 
-## OBS setup
+Keep that terminal open. Then open:
 
-1. Add a Browser Source and enable **Local file**.
-2. Select the desired HTML file and set width **1920**, height **1080**.
-3. Use full screens for welcome, countdown, announcements and closing scenes.
-4. For the Carol Service, place `christmas theme/overlay_frame.html` above the camera source. This single transparent frame includes the usual Sunday church information; separate lower thirds are not needed.
-5. Use OBS **Interact** to advance announcements or Scripture with Left/Right Arrow. Space also advances the Christmas slides. Controls appear on hover or keyboard focus.
+- Library: http://127.0.0.1:4173/index.html
+- Operator panel: http://127.0.0.1:4173/operator.html
+- Broadcast checks: http://127.0.0.1:4173/broadcast-checks.html
 
-For URL options, serve this folder with `python3 -m http.server 4173 --bind 127.0.0.1` and use a Browser Source URL such as `http://127.0.0.1:4173/christmas%20theme/announcements_carousel.html?autoplay=1`.
+In the library, use **Copy OBS URL** for each screen. In OBS, add a **Browser Source**, uncheck **Local file**, paste the URL, and use **1920 × 1080**. Place transparent frames above the camera. Use **Transform → Fit to Screen** if needed. Keep the operator panel off the broadcast canvas.
 
-## Editing and operation
+The server listens only on this computer. The normal `python3 -m http.server` command cannot handle operator updates. For a different port, use `python3 scripts/media_server.py --port 4180` and open both the library and OBS sources on that same port. Use the same `127.0.0.1` address consistently.
 
-- Christmas announcements advance manually by default. `?autoplay=1` enables a 15-second slideshow.
-- Nativity narration is a six-part reading resource. Assign readers and carols to suit the approved running order; previous reader assignments were removed.
-- Giving information is retained from the supplied files. `qr_giving_card.html` now shows bank transfer details without a remote QR image; the filename remains compatible with existing sources.
-- Christmas screens use local CSS and the existing KICC logo; they require no remote font, image or audio service.
-- Regular Sunday countdown uses Europe/London, including summer time. Background music only starts on operator request.
-- `Bible/` includes Christmas quick picks; API searches require internet. See its README for the preview/send workflow.
+## Shared church settings
 
-## Review notes
+Defaults are in `assets/church-settings.js`. The operator panel edits church and event names, event date/time, doors opening, Sunday service time, venue, social accounts, email and midweek details. Bound text across the current screens updates from these values; prepared Scripture, historical narration and giving bank details remain their own content.
 
-Expired IGOC registration, 2025 fasting instructions and last year's Christmas theme were removed from current announcements. Confirm Christmas changes to midweek meetings with church leadership before announcing them. Legacy standalone images, videos and unused Christmas audio have been removed. The logo PowerPoint is retained. The separately versioned `bible-overlay/` project remains available through the library.
+Saved local settings are written to `.kicc-media-state.json` and survive a server restart. This file is ignored by Git. Changes reach connected OBS sources within two seconds. To distribute permanent new defaults to another computer, update `assets/church-settings.js` or enter the values in that computer’s operator panel.
 
-## Automatic Facebook and YouTube prompts
+The confirmed Carol Service is **Sunday, 13 December 2026 at 11:00 am**, doors **10:00 am**, at **Dunstall Hill Community Centre, Wolverhampton, WV6 0NH**. Event time includes an explicit timezone offset; London uses `+00:00` in December and `+01:00` during summer time. The countdown reads the current clock each second, holds at zero and displays a welcome. The media team switches to the camera when the service actually starts.
 
-Sunday, Christmas, anniversary and Royals frames include a shared side popup. Facebook appears at 02:00 after the source loads for ten seconds, immediately followed by YouTube for ten seconds. The badge then disappears. This pair repeats every two minutes (04:00, 06:00, etc.). The card sits on the left, above the ticker, and shows only the platform logo and church account name.
+## Operator controls
 
-Facebook: **KICC Wolverhampton**. YouTube: **@KiccWolverhampton**.
-Edit account text in `assets/social-prompts.js` and styling in `assets/social-prompts.css`. Logos are embedded SVGs and work offline. No additional OBS source is required. Refreshing or reloading the frame restarts its timer; enable OBS “Shutdown source when not visible” if each scene activation should restart it. Leave that setting off to keep the source running between scene changes.
+- Show/hide scrolling information on frames and tickers.
+- Enable/pause countdown music, adjust volume and select tempo.
+- Trigger the Facebook → YouTube badge pair immediately.
+- Advance or autoplay open regular and Christmas announcement screens.
+- Edit the messages shared by the countdown and Christmas announcement deck.
+- Inspect connected screens and reported countdown audio status.
 
-## Browser preview animation
+Connected status confirms that a page is responding; it does not prove OBS has that scene on air. Browser autoplay may require **OBS Interact → Enable background music**. A remote play command cannot override browser autoplay restrictions. Live music controls apply to the Christmas countdown; regular Sunday music retains its own on-screen button.
 
-Overlay frames use dedicated transform layers, with lightweight moving logos and tickers. Spin speed stays constant when the pointer crosses the logo. Browsers may suspend or throttle animation in background tabs, minimised windows or energy-saving modes; preview in a visible foreground tab. For streaming, load the HTML directly as an OBS Browser Source and keep that source running between scenes. Refresh the source after updating the shared CSS or JavaScript files.
+Local-file sources remain usable with default or previously saved browser settings, but controls across OBS and the operator browser require server URLs. The panel deliberately disables updates when it cannot reach the local server. On a hosted static site, the screens work but the localhost control API is unavailable.
 
-## Extended Christmas countdown
+## Countdown and music
 
-`christmas theme/countdown_slide.html` now includes a Christmas background, church information, rotating encouragement, the fixed service timer and an original continuously looping instrumental. See `christmas theme/README.md` for autoplay, OBS audio setup and multi-day operation.
+The countdown has larger supporting text, a large timer, animated stars and rotating supplementary information. Edit its messages in the panel. Two small star textures animate using transforms. Reduced-motion preferences keep stars still. No new network font, image or audio dependencies are needed by the Christmas countdown.
+
+The original sample-free instrumental lasts **4 minutes 48 seconds**, with four variations in melody, density and register. At the default **1.15× tempo** it lasts about **4 minutes 10 seconds**, with pitch preserved, before looping. The file is `assets/audio/christmas-peace-original.wav`. Source and usage notes are in `assets/audio/README.md`.
+
+Enable **Control audio via OBS**, verify mixer routing, and listen to a short test recording. Keep **Shutdown source when not visible** off if music and timers should continue between scenes. Library previews are silent and do not join the live control connection. Keep the computer awake for multi-day streams.
+
+## Social badges and announcements
+
+Sunday, Christmas, anniversary and Royals frames show **Facebook for 10 seconds**, immediately followed by **YouTube for 10 seconds**. This pair starts two minutes after source load and repeats every two minutes. Badges show only the logo and account name. The operator can trigger a pair early; it restarts any currently displayed pair without overlapping timers.
+
+Announcement screens support Left/Right Arrow. `?autoplay=1` starts 15-second slides. The operator’s edited messages appear in the Christmas carousel and countdown; the regular announcements keep their prepared church content.
+
+## Other resources
+
+Giving information is retained from the supplied files. The Christmas `qr_giving_card.html` filename is retained for existing OBS scenes, but displays bank transfer details rather than a QR code. Confirm changes with the church before editing financial details.
+
+`Bible/` is a projector tool with Christmas quick picks and an internet-dependent API. `bible-overlay/` is a separately versioned, separately managed project; it is not changed by this operator system. The nativity narration is a six-part resource for the service team. Legacy standalone media has been removed; the KICC logo PowerPoint is retained.
+
+## Verification
+
+```bash
+node tests/media-runtime.test.cjs
+node tests/social-prompts.test.cjs
+python3 tests/test_media_server.py
+python3 scripts/check_media.py
+```
+
+The tests cover cross-client settings and persistence, command ordering and deduplication, server restart recovery, validation, countdown date changes, music controls and a simulated 30-minute countdown. These are not a visual or audio test inside OBS. Complete `broadcast-checks.html` for a real 30-minute playback, phone-size readability, audio routing and Facebook/YouTube output check before going live. Refresh existing Browser Sources after replacing local assets.

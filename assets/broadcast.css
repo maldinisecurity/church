@@ -8,3 +8,9 @@ img { object-fit: contain; }
  *, *::before, *::after { animation: none !important; transition: none !important; }
  .track { width: 100%; flex-wrap: wrap; justify-content: center; }
 }
+/* Operator toggle applies only to the ticker, preserving frames and camera. */
+html.kicc-ticker-hidden .ticker-wrap,
+html.kicc-ticker-hidden .ticker,
+html.kicc-ticker-hidden .bottom { display: none !important; }
+
+html.kicc-preview .audio-controls { display: none !important; }

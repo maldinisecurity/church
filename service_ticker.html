@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sunday Service Ticker</title>
+<script src="assets/church-settings.js"></script>
+<script src="assets/media-runtime.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
@@ -101,16 +103,16 @@
 <body>
   <div class="overlay" aria-hidden="true"></div>
   <div class="ticker-frame">
-    <h1 class="title">KICC Wolverhampton • Sunday Celebration Service</h1>
+    <h1 class="title"><span data-church="churchName">KICC Wolverhampton</span> • Sunday Celebration Service</h1>
     <div class="ticker" aria-label="Service information ticker">
-      <div class="track"><div class="item"><span>Christmas Carol Service:</span> Sunday, 13 December 2026 • 11:00 AM • Doors open 10:30 AM • All welcome</div>
+      <div class="track"><div class="item"><span><span data-church="eventName">Christmas Carol Service</span>:</span> <span data-church="eventDate">Sunday, 13 December 2026</span> • <span data-church="serviceTime">11:00 AM</span> • Doors open <span data-church="doors">10:00 AM</span> • All welcome</div>
         <div class="item"><span>Service:</span> Celebration Service</div>
-        <div class="item"><span>Doors Open:</span> 10:30 AM</div>
-        <div class="item"><span>Service Starts:</span> 11:00 AM</div>
-        <div class="item"><span>Location:</span> Dunstall Hill Community Centre, WV6 0NH</div>
+        <div class="item"><span>Doors Open:</span> <span data-church="doors">10:00 AM</span></div>
+        <div class="item"><span>Service Starts:</span> <span data-church="serviceTime">11:00 AM</span></div>
+        <div class="item"><span>Location:</span> <span data-church="venue">Dunstall Hill Community Centre</span>, <span data-church="postcode">WV6 0NH</span></div>
         <div class="item"><span>Highlights:</span> Worship • Word • Prayer • Kids Church</div>
         <div class="item"><span>Serve:</span> Join a team—ask at the Welcome Desk</div>
-        <div class="item"><span>Plan Visit:</span> <a href="https://www.facebook.com/KICC-Wolverhampton" target="_blank" rel="noopener">facebook.com/KICC-Wolverhampton</a></div>
+        <div class="item"><span>Plan Visit:</span> <a href="https://www.facebook.com/KICC-Wolverhampton" data-church-href="facebookUrl" target="_blank" rel="noopener"><span data-church="facebookDisplayUrl">facebook.com/KICC-Wolverhampton</span></a></div>
         <div class="item"><span>Stay Connected:</span> Midweek on Tuesdays • Zoom</div>
       </div>
     </div>

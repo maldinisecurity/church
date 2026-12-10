@@ -1,6 +1,6 @@
 # Christmas Carol Service — KICC Wolverhampton
 
-Sunday, **13 December 2026**, **11:00 am**. Doors open **10:30 am**.
+Sunday, **13 December 2026**, **11:00 am**. Doors open **10:00 am**.
 Dunstall Hill Community Centre, Wolverhampton, WV6 0NH.
 
 Open `../index.html` for previews and read `../README.md` for OBS setup.
@@ -20,10 +20,12 @@ Use 1920 × 1080 Browser Sources. All Christmas screen assets are local. The cou
 
 ## Running the countdown for several days
 
-Use `countdown_slide.html` at **1920 × 1080** as a dedicated OBS Browser Source. Leave “Shutdown source when not visible” off to preserve playback between scene changes. Enable **Control audio via OBS** and check its mixer level and stream routing. The original 72-second music loop plays repeatedly until paused or the source is closed. Controls fade away while music plays and return on hover or keyboard focus. Audio can be enabled through OBS **Interact** if autoplay is blocked.
+Use the local server URL `http://127.0.0.1:4173/christmas%20theme/countdown_slide.html` at **1920 × 1080** as a dedicated OBS Browser Source. Start the server with `python3 scripts/media_server.py`. Leave “Shutdown source when not visible” off to preserve playback between scene changes. Enable **Control audio via OBS** and check its mixer level and stream routing. The original 288-second music loop plays repeatedly until paused or the source is closed. Controls fade away while music plays and return on hover or keyboard focus. Audio can be enabled through OBS **Interact** if autoplay is blocked.
 
 The timer reads the current clock each second and targets **13 December 2026, 11:00 am Europe/London**. Keep the streaming computer awake and its clock accurate. At zero, the timer holds and displays a welcome; the media team should switch to the live camera when the service begins. The screen does not claim a camera feed is live before then.
 
 Music source and usage notes are in `../assets/audio/README.md`. The background is a local vector illustration and needs no external downloads.
 
 The countdown music plays at 1.15× speed with pitch preservation. Two lightweight star layers drift continuously behind the content; reduced-motion preferences keep them still.
+
+The operator panel at `../operator.html` controls music and the frame ticker, triggers social badges and edits messages without changing code. Use server URLs for both OBS and the panel. Shared church defaults are in `../assets/church-settings.js`. Countdown supporting panels rotate every 20 seconds; messages rotate every 30 seconds. The extended music has four changing sections. See `../README.md` for setup and the broadcast check sheet.

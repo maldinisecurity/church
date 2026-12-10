@@ -1,3 +1,7 @@
 bible-overlay/
 
 .DS_Store
+
+.kicc-media-state.json
+.kicc-media-state.tmp
+__pycache__/

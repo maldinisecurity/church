@@ -23,15 +23,18 @@
   card.setAttribute('aria-hidden', 'true');
   card.innerHTML = '<div class="social-icon"></div><p class="social-account"></p>';
   document.body.appendChild(card);
+  let sequenceTimer;
   function showPrompt(index) {
     const platform = platforms[index];
     card.style.setProperty('--social-accent', platform.accent);
     card.querySelector('.social-icon').innerHTML = platform.icon;
-    card.querySelector('.social-account').textContent = platform.account;
-    card.setAttribute('aria-label', `${platform.name}: ${platform.account}`);
+    const account = window.KICCMedia?.settings[index === 0 ? 'facebook' : 'youtube'] || platform.account;
+    card.querySelector('.social-account').textContent = account;
+    card.setAttribute('aria-label', `${platform.name}: ${account}`);
     card.setAttribute('aria-hidden', 'false');
     card.classList.add('is-visible');
-    setTimeout(() => {
+    clearTimeout(sequenceTimer);
+    sequenceTimer = setTimeout(() => {
       if (index + 1 < platforms.length) {
         showPrompt(index + 1);
       } else {
@@ -42,4 +45,5 @@
   }
   // Facebook at 02:00, YouTube at 02:10, hide at 02:20; repeat at 04:00.
   setInterval(() => showPrompt(0), INTERVAL_MS);
+  window.addEventListener('kicc-command', event => { if (event.detail.action === 'social') showPrompt(0); });
 })();

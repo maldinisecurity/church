@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const target = Date.parse('2026-12-13T11:00:00+00:00');
+  const media = window.KICCMedia;
+  let target = Date.parse(media.settings.eventStart);
   function tick() {
     const seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
     const values = {
@@ -12,24 +13,25 @@
       const next = String(value).padStart(2, '0');
       if (element.textContent !== next) element.textContent = next;
     }
-    if (seconds === 0) document.getElementById('status').textContent = 'WELCOME — PLEASE PREPARE YOUR HEARTS FOR WORSHIP';
+    document.getElementById('status').textContent = seconds === 0
+      ? 'WELCOME — PLEASE PREPARE YOUR HEARTS FOR WORSHIP' : 'COUNTING DOWN TO OUR CAROL SERVICE';
+    document.querySelector('.countdown').setAttribute('aria-label', `Time until ${media.displayValues().eventDate}, ${media.displayValues().eventTime}, London time`);
   }
   tick();
   setInterval(tick, 1000);
   // Derive the message from elapsed time: no growing queues during multi-day streams.
-  const messages = [
-    ['You are welcome here', 'Celebrate the birth of Jesus Christ with our church family.'],
-    ['Good news of great joy', '“For unto you is born this day … a Saviour, which is Christ the Lord.” — Luke 2:11, KJV excerpt'],
-    ['Christmas at KICC Wolverhampton', 'Carols, Scripture and worship. Invite your family, friends and neighbours.'],
-    ['Join us in person', 'Dunstall Hill Community Centre, WV6 0NH. Doors open at 10:30 AM.'],
-    ['Stay connected', 'Facebook: KICC Wolverhampton · YouTube: @KiccWolverhampton'],
-    ['The hope of Christmas', '“Glory to God in the highest, and on earth peace, good will toward men.” — Luke 2:14, KJV']
-  ];
   function rotateMessage() {
+    const messages = media.settings.announcements;
     const message = messages[Math.floor(Date.now() / 30000) % messages.length];
-    document.getElementById('message-label').textContent = message[0];
-    document.getElementById('message-text').textContent = message[1];
+    document.getElementById('message-label').textContent = message.title;
+    document.getElementById('message-text').textContent = message.text;
   }
+  const infoPanels = [...document.querySelectorAll('[data-info-panel]')];
+  function rotateInfo() {
+    const index = Math.floor(Date.now() / 20000) % Math.max(1, infoPanels.length);
+    infoPanels.forEach((panel,i) => { panel.hidden = i !== index; });
+  }
+  rotateInfo(); setInterval(rotateInfo,20000);
   rotateMessage();
   setInterval(rotateMessage, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); rotateMessage(); } });
@@ -43,15 +45,17 @@
   music.defaultPlaybackRate = 1.15;
   music.playbackRate = 1.15;
   music.preservesPitch = true;
+  let autoplayBlocked = false;
   function updateAudioUI() {
     const playing = !music.paused && !music.error;
+    media.reportAudio(music.error ? "Audio file unavailable" : playing ? "Playing" : autoplayBlocked ? "Autoplay blocked — use OBS Interact" : "Paused / awaiting interaction");
     controls.classList.toggle('playing', playing);
     toggle.textContent = playing ? 'Pause music' : 'Enable background music';
     toggle.setAttribute('aria-pressed', String(playing));
   }
   async function playMusic() {
-    try { await music.play(); status.textContent = ''; }
-    catch { status.textContent = 'Click to start audio'; }
+    try { await music.play(); autoplayBlocked=false; status.textContent = ''; }
+    catch { autoplayBlocked=true; status.textContent = 'Click to start audio'; }
     updateAudioUI();
   }
   toggle.addEventListener('click', () => {
@@ -61,10 +65,22 @@
     music.volume = Number(event.target.value);
   });
   music.addEventListener('play', updateAudioUI);
+  music.addEventListener('playing', updateAudioUI);
+  music.addEventListener('waiting', () => media.reportAudio('Buffering audio'));
+  music.addEventListener('stalled', () => media.reportAudio('Audio stalled — check source'));
   music.addEventListener('pause', updateAudioUI);
   music.addEventListener('error', () => {
     status.textContent = 'Music unavailable — check the local audio file';
     updateAudioUI();
   });
-  playMusic();
+  media.subscribe(settings => {
+    target = Date.parse(settings.eventStart);
+    tick(); rotateMessage();
+    music.volume = settings.musicVolume;
+    document.getElementById('music-volume').value = String(settings.musicVolume);
+    music.defaultPlaybackRate = settings.musicSpeed;
+    music.playbackRate = settings.musicSpeed;
+    if (settings.musicEnabled && new URLSearchParams(location.search).get('preview') !== '1') { if (music.paused) playMusic(); }
+    else music.pause();
+  });
 })();

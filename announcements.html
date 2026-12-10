@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KICC Wolverhampton Announcements</title>
+<script src="assets/church-settings.js"></script>
+<script src="assets/media-runtime.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -140,7 +142,7 @@
     <section class="slide active">
       <header>
         <h2>Church Announcements • December 2026</h2>
-        <h1>Welcome to KICC Wolverhampton</h1>
+        <h1>Welcome to <span data-church="churchName">KICC Wolverhampton</span></h1>
       </header>
       <div class="content">
         <p>Welcome to KICC (Kingsway International Christian Centre). Where champions are raised and territories are taken for God.</p>
@@ -155,8 +157,8 @@
         <h1>Worship Times</h1>
       </header>
       <div class="content">
-        <p><strong>Sundays at 11:00&nbsp;AM</strong></p>
-        <p>Doors open at 10:30&nbsp;AM. Come early, settle in, and invite someone to worship with you.</p>
+        <p><strong>Sundays at <span data-church="serviceTime">11:00 AM</span></strong></p>
+        <p>Doors open at <span data-church="doors">10:00 AM</span>. Come early, settle in, and invite someone to worship with you.</p>
       </div>
       <p class="footer-note">Let’s build expectation every Sunday.</p>
     </section>
@@ -167,7 +169,7 @@
         <h1>Tuesdays on Zoom</h1>
       </header>
       <div class="content">
-        <p><strong>Tuesdays • 7:00&nbsp;PM &ndash; 8:00&nbsp;PM</strong></p>
+        <p><strong><span data-church="midweek">Tuesdays · 7:00–8:00 PM · Zoom</span></strong></p>
         <p>Our midweek service is every Tuesday via Zoom. Please ask the welcome team for joining details.</p>
       </div>
       <p class="footer-note">Stay plugged in throughout the week.</p>
@@ -192,10 +194,10 @@
       </header>
       <div class="content">
         <ul>
-          <li><strong>Facebook:</strong> Like our page — KICC Wolverhampton</li>
+          <li><strong>Facebook:</strong> Like our page — <span data-church="churchName">KICC Wolverhampton</span></li>
           <li><strong>X:</strong> Follow @Kicc&nbsp;Wolv</li>
-          <li><strong>YouTube:</strong> Subscribe @KiccWolverhampton to watch our live stream every Sunday</li>
-          <li><strong>Email:</strong> kiccwolverhampton@kicc.org.uk</li>
+          <li><strong>YouTube:</strong> Subscribe <span data-church="youtube">@KiccWolverhampton</span> to watch our live stream every Sunday</li>
+          <li><strong>Email:</strong> <span data-church="email">kiccwolverhampton@kicc.org.uk</span></li>
         </ul>
         <p>Like, follow, subscribe, and share to keep the conversation going all week.</p>
       </div>
@@ -245,8 +247,8 @@
     </section>
 
     <section class="slide">
-      <header><h2>Christmas at KICC Wolverhampton</h2><h1>Christmas Carol Service</h1></header>
-      <div class="content"><p><strong>Sunday, 13 December 2026 • 11:00 AM</strong></p><p>Doors open at 10:30 AM.</p><p>Dunstall Hill Community Centre, Wolverhampton, WV6 0NH.</p><p>Join us for carols, Scripture and worship as we celebrate the birth of Jesus Christ.</p><p>Invite your family, friends and neighbours. Everyone is welcome.</p></div>
+      <header><h2>Christmas at <span data-church="churchName">KICC Wolverhampton</span></h2><h1><span data-church="eventName">Christmas Carol Service</span></h1></header>
+      <div class="content"><p><strong><span data-church="eventDate">Sunday, 13 December 2026</span> • <span data-church="eventTime">11:00 AM</span></strong></p><p>Doors open at <span data-church="doors">10:00 AM</span>.</p><p><span data-church="venue">Dunstall Hill Community Centre</span>, <span data-church="location">Wolverhampton, WV6 0NH</span>.</p><p>Join us for carols, Scripture and worship as we celebrate the birth of Jesus Christ.</p><p>Invite your family, friends and neighbours. Everyone is welcome.</p></div>
       <p class="footer-note">Come and celebrate the joy and hope of Christmas.</p>
     </section>
 
@@ -346,5 +348,5 @@
 
 
   </script>
-</body>
+<script src="assets/announcement-control.js"></script></body>
 </html>

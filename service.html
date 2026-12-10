@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sunday Service • KICC Wolverhampton</title>
+<script src="assets/church-settings.js"></script>
+<script src="assets/media-runtime.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -315,7 +317,7 @@
         </div>
       </div>
       <h1 class="title">
-        KICC Wolverhampton
+        <span data-church="churchName">KICC Wolverhampton</span>
         <small>Sunday Celebration Service</small>
       </h1>
       <p class="subtitle">Come expectant for worship, word, prayer, and community.</p>
@@ -341,8 +343,8 @@
       <section class="card">
         <h3><span class="icon" aria-hidden="true">⛪</span>Celebration Service</h3>
         <p><strong>Date:</strong> <span id="service-date">Loading...</span></p>
-        <p><strong>Doors open:</strong> 10:30 AM • <strong>Service:</strong> 11:00 AM</p>
-        <p><strong>Location:</strong> Dunstall Hill Community Centre, WV6 0NH</p>
+        <p><strong>Doors open:</strong> <span data-church="doors">10:00 AM</span> • <strong>Service:</strong> <span data-church="serviceTime">11:00 AM</span></p>
+        <p><strong>Location:</strong> <span data-church="venue">Dunstall Hill Community Centre</span>, <span data-church="postcode">WV6 0NH</span></p>
         <p><strong>Expectation:</strong> Praise & worship, life-giving word, prayer, kids church, fellowship.</p>
       </section>
 
@@ -351,7 +353,7 @@
         <h3><span class="icon" aria-hidden="true">✨</span>Service Moments</h3>
         <p><strong>Worship:</strong> Lift Jesus high with passionate praise and worship.</p>
         <p><strong>Word:</strong> A timely message and prayer for every household.</p>
-        <p><strong>Kids:</strong> Kids church check-in from 10:30 AM (ages 3-12).</p>
+        <p><strong>Kids:</strong> Kids church check-in from <span data-church="doors">10:00 AM</span> (ages 3-12).</p>
         <p><strong>Connect:</strong> Meet the team after service—prayer and next steps available.</p>
       </section>
 
@@ -393,9 +395,10 @@
       }).formatToParts(now).map(p => [p.type, p.value]));
       const date = new Date(`${parts.year}-${parts.month}-${parts.day}T00:00:00Z`);
       date.setUTCDate(date.getUTCDate() + (7 - date.getUTCDay()) % 7);
+      const serviceTime = (window.KICCMedia?.settings || window.KICC_DEFAULTS).sundayTime.split(':').map(Number);
       const londonTarget = () => {
         const offset = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',timeZoneName:'shortOffset'}).formatToParts(date).find(p => p.type === 'timeZoneName').value;
-        return new Date(date.getTime() + (offset === 'GMT+1' ? 10 : 11) * 3600000);
+        return new Date(date.getTime() + (serviceTime[0] - (offset === 'GMT+1' ? 1 : 0)) * 3600000 + serviceTime[1] * 60000);
       };
       let target = londonTarget();
       if (now >= target) { date.setUTCDate(date.getUTCDate() + 7); target = londonTarget(); }
@@ -418,6 +421,7 @@
     };
     updateCountdown();
     setInterval(updateCountdown, 1000);
+    window.addEventListener('kicc-settings',updateCountdown);
 
     // Rotate a few uplifting verses locally
     const verses = [

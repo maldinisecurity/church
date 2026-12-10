@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KICC | Service Starting Soon</title>
+<script src="assets/church-settings.js"></script>
+<script src="assets/media-runtime.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -481,7 +483,7 @@
           <img src="kicc.png" alt="KICC logo" />
         </div>
         <div class="brand-copy">
-          <span class="brand-name">KICC Wolverhampton</span>
+          <span class="brand-name"><span data-church="churchName">KICC Wolverhampton</span></span>
           <span class="brand-sub">A church for every generation</span>
         </div>
       </div>
@@ -493,7 +495,7 @@
         <div class="eyebrow">Welcome home</div>
         <h1>Come <span class="highlight">worship</span> with us</h1>
         <p class="subtitle">
-          Welcome to KICC Wolverhampton. Join us for worship, the Word of God and fellowship. Christmas Carol Service: Sunday, 13 December at 11:00 AM.
+          Welcome to <span data-church="churchName">KICC Wolverhampton</span>. Join us for worship, the Word of God and fellowship. <span data-church="eventName">Christmas Carol Service</span>: <span data-church="eventDate">Sunday, 13 December 2026</span> at <span data-church="eventTime">11:00 AM</span>.
         </p>
 
         <div class="cta-row">
@@ -509,10 +511,10 @@
         </div>
 
         <div class="service-card">
-          <div class="service-time">11:00 AM</div>
+          <div class="service-time"><span data-church="serviceTime">11:00 AM</span></div>
           <div class="service-meta">
-            <div class="meta-item"><strong>Doors open:</strong> 10:30 AM</div>
-            <div class="meta-item"><strong>Location:</strong> Dunstall Hill Community Centre, WV6 0NH</div>
+            <div class="meta-item"><strong>Doors open:</strong> <span data-church="doors">10:00 AM</span></div>
+            <div class="meta-item"><strong>Location:</strong> <span data-church="venue">Dunstall Hill Community Centre</span>, <span data-church="postcode">WV6 0NH</span></div>
             <div class="meta-item"><strong>Children:</strong> Kids church available</div>
           </div>
         </div>
